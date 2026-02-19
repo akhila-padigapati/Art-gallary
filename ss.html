@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Collections | Online Art Gallery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Inter, Arial, sans-serif;
+}
+
+/* SAME BACKGROUND AS LOGIN / REGISTER */
+body{
+  background: linear-gradient(135deg, #020617, #1e293b);
+  min-height:100vh;
+  padding:16px;
+}
+
+/* WHITE CONTAINER */
+.container{
+  background:#fff;
+  border-radius:16px;
+  padding:16px;
+}
+
+/* TOP BAR */
+.top-bar{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding-bottom:12px;
+  border-bottom:1px solid #e5e7eb;
+  margin-bottom:16px;
+}
+
+.back{
+  text-decoration:none;
+  font-size:22px;
+  color:#000;
+}
+
+.title{
+  font-size:18px;
+  font-weight:600;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap:16px;
+}
+
+/* CARD */
+.card{
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  overflow:hidden;
+  text-align:center;
+  background:#fff;
+}
+
+.card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+}
+
+.card p{
+  padding:8px;
+  font-size:14px;
+  font-weight:600;
+}
+
+.card a{
+  display:block;
+  margin:8px;
+  padding:8px;
+  border-radius:8px;
+  background:#020617;
+  color:#fff;
+  text-decoration:none;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <a href="jjj.html" class="back">←</a>
+    <div class="title">Art Collections</div>
+  </div>
+
+  <!-- COLLECTION GRID -->
+  <div class="grid">
+
+    <div class="card">
+      <img src="yy.jpg">
+      <p>Pencil Portrait</p>
+      <a href="pencilportrait.html">View</a>
+    </div>
+
+    <div class="card">
+      <img src="ii.jpg">
+      <p>Charcoal Portrait</p>
+      <a href="Charcoalportrait.html">View</a>
+    </div>
+
+    <div class="card">
+      <img src="pp.jpg">
+      <p>Colour Pencil Portrait</p>
+      <a href="#">View</a>
+    </div>
+
+    <div class="card">
+      <img src="oo.jpg">
+      <p>Acrylic Painting</p>
+      <a href="#">View</a>
+    </div>
+
+    <div class="card">
+      <img src="ajk.jpg">
+      <p>Watercolour Painting</p>
+      <a href="#">View</a>
+    </div>
+
+    <div class="card">
+      <img src="ss.jpg">
+      <p>Canvas Painting</p>
+      <a href="#">View</a>
+    </div>
+
+    <div class="card">
+      <img src="mm.jpg">
+      <p>Digital Illustration</p>
+      <a href="#">View</a>
+    </div>
+
+    <div class="card">
+      <img src="tt.jpg">
+      <p>Thread Art</p>
+      <a href="#">View</a>
+    </div>
+
+    <div class="card">
+      <img src="uu.jpg">
+      <p>Calligraphy Art</p>
+      <a href="#">View</a>
+    </div>
+    <div class="card">
+      <img src="rr.jpg">
+      <p>Paper Cutting Art</p>
+      <a href="#">View</a>
+    </div>
+
+    <div class="card">
+      <img src="ff.jpg">
+      <p>Wood Burning</p>
+      <a href="#">View</a>
+    </div>
+
+    <div class="card">
+      <img src="aa.jpg">
+      <p>Minimal Line Art</p>
+      <a href="#">View</a>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secure Checkout</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+
+body{
+  background:linear-gradient(135deg,#020617,#1e293b);
+  min-height:100vh;
+  padding:16px;
+}
+
+.container{
+  background:#fff;
+  min-height:calc(100vh - 32px);
+  border-radius:16px;
+  padding:16px;
+}
+
+.header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+.header a{
+  font-size:22px;
+  cursor:pointer;
+  text-decoration:none;
+  color:#000;
+}
+.header h2{
+  font-size:20px;
+  font-weight:600;
+}
+
+.tabs{
+  display:flex;
+  background:#f3f4f6;
+  border-radius:999px;
+  padding:4px;
+  margin-bottom:20px;
+}
+.tab{
+  flex:1;
+  text-align:center;
+  padding:10px;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:600;
+}
+.tab.active{
+  background:#fff;
+  box-shadow:0 0 0 1px #e5e7eb;
+}
+
+label{
+  display:block;
+  margin-bottom:6px;
+  font-weight:600;
+}
+input{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  margin-bottom:14px;
+}
+
+.row{
+  display:flex;
+  gap:10px;
+}
+
+.summary{
+  border-top:8px solid #f3f4f6;
+  padding-top:16px;
+  margin-top:20px;
+}
+.sum-row{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:8px;
+}
+.total{
+  font-size:18px;
+  font-weight:700;
+}
+
+.pay-btn{
+  width:100%;
+  background:#16a34a;
+  color:#fff;
+  border:none;
+  padding:14px;
+  font-size:16px;
+  font-weight:700;
+  border-radius:12px;
+  margin-top:16px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <!-- ✅ LINK TAG ADDED -->
+    <a href="cart.html">←</a>
+    <h2>Secure Checkout</h2>
+  </div>
+
+  <h3>Payment Method</h3>
+
+  <div class="tabs">
+    <div class="tab" onclick="selectMethod('card',this)">💳 Card</div>
+    <div class="tab" onclick="selectMethod('upi',this)">UPI</div>
+    <div class="tab" onclick="selectMethod('cod',this)">COD</div>
+  </div>
+
+  <!-- CARD -->
+  <div id="cardBox" style="display:none">
+    <label>Card Number</label>
+    <input placeholder="1234 5678 9012 3456">
+    <div class="row">
+      <div style="flex:1">
+        <label>Expiry</label>
+        <input placeholder="MM/YY">
+      </div>
+      <div style="flex:1">
+        <label>CVV</label>
+        <input placeholder="123">
+      </div>
+    </div>
+  </div>
+
+  <!-- UPI -->
+  <div id="upiBox" style="display:none">
+    <label>UPI ID</label>
+    <input placeholder="name@upi">
+  </div>
+
+  <!-- COD -->
+  <div id="codBox" style="display:none">
+    <p>Cash on Delivery available.</p>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary">
+    <div class="sum-row">
+      <span>Items Total</span>
+      <span id="itemsTotal">₹0</span>
+    </div>
+    <div class="sum-row">
+      <span>Delivery</span>
+      <span>FREE</span>
+    </div>
+    <hr style="margin:10px 0">
+    <div class="sum-row total">
+      <span>Order Total</span>
+      <span id="orderTotal">₹0</span>
+    </div>
+  </div>
+
+  <button class="pay-btn" onclick="placeOrder()">Pay & Place Order</button>
+
+</div>
+
+<script>
+/* 🔐 HARD BLOCK WITHOUT LOGIN */
+if(localStorage.getItem("loggedIn") !== "true"){
+  alert("Please login or register to continue");
+  window.location.href = "login.html";
+}
+
+/* PAYMENT STATE */
+let selectedPayment = null;
+
+/* CART */
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let total = 0;
+
+cart.forEach(item=>{
+  let price = Number(
+    typeof item.price === "string"
+    ? item.price.replace(/[₹,]/g,"")
+    : item.price
+  );
+  total += price * (item.qty || 1);
+});
+
+itemsTotal.innerText = "₹" + total.toFixed(2);
+orderTotal.innerText = "₹" + total.toFixed(2);
+
+/* SELECT PAYMENT */
+function selectMethod(type, el){
+  selectedPayment = type;
+
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  el.classList.add("active");
+
+  cardBox.style.display = type==="card" ? "block":"none";
+  upiBox.style.display  = type==="upi"  ? "block":"none";
+  codBox.style.display  = type==="cod"  ? "block":"none";
+}
+
+/* PLACE ORDER */
+function placeOrder(){
+
+  if(cart.length === 0){
+    alert("Your cart is empty");
+    return;
+  }
+
+  if(!selectedPayment){
+    alert("Please select a payment method");
+    return;
+  }
+
+  if(selectedPayment === "cod"){
+    const ok = confirm("Confirm Cash on Delivery order?");
+    if(!ok) return;
+  }
+
+  alert("✅ Order placed successfully!");
+  localStorage.removeItem("cart");
+  window.location.href = "jjj.html";
+}
+</script>
+
+</body>
+</html>

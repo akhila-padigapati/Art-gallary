@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Payments | Artify</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg,#020617,#1e293b);
+  min-height:100vh;
+  padding:16px;
+}
+
+/* Main container (same as Shopping Bag) */
+.container{
+  max-width:480px;
+  margin:auto;
+  background:#fff;
+  min-height:calc(100vh - 32px);
+  border-radius:16px;
+  overflow:hidden;
+}
+
+/* Top bar */
+.top{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:16px;
+  border-bottom:1px solid #e5e7eb;
+  font-weight:600;
+}
+
+.back{
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* Tabs */
+.tabs{
+  display:flex;
+  border-bottom:1px solid #e5e7eb;
+}
+
+.tab{
+  flex:1;
+  text-align:center;
+  padding:14px;
+  font-weight:600;
+  color:#64748b;
+  cursor:pointer;
+}
+
+.tab.active{
+  color:#7c3aed;
+  border-bottom:3px solid #7c3aed;
+}
+
+/* Transactions */
+.txn{
+  padding:16px;
+  border-bottom:1px solid #e5e7eb;
+}
+
+.txn-date{
+  font-weight:600;
+  margin-bottom:6px;
+}
+
+.txn-text{
+  font-size:14px;
+  color:#475569;
+  line-height:1.5;
+}
+
+.view-more{
+  margin-top:6px;
+  font-size:14px;
+  color:#7c3aed;
+  font-weight:600;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Top -->
+  <div class="top">
+    <span class="back" onclick="goBack()">←</span>
+    <span>MY PAYMENTS</span>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab active">Transactions</div>
+    <div class="tab">Payment Modes</div>
+  </div>
+
+  <!-- Transactions -->
+  <div class="txn">
+    <div class="txn-date">17 Oct, 10:12 PM</div>
+    <div class="txn-text">
+      A total of ₹195 has been processed to your bank account on 17 Oct.
+      It should reflect in your bank account within 2–3 working days.
+      Transaction ID: 529064268069
+    </div>
+    <div class="view-more">VIEW MORE</div>
+  </div>
+
+  <div class="txn">
+    <div class="txn-date">20 Jun, 06:02 PM</div>
+    <div class="txn-text">
+      A total of ₹127 has been processed to your bank account on 20 Jun.
+      It should reflect in your bank account within 2–3 working days.
+      Transaction ID: 517118889789
+    </div>
+    <div class="view-more">VIEW MORE</div>
+  </div>
+
+</div>
+
+<script>
+function goBack(){
+  history.back()
+}
+</script>
+
+</body>
+</html>

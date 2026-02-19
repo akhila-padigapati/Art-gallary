@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Login | Artify Gallery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg,#020617,#1e293b);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.auth-container{
+  background:#fff;
+  width:100%;
+  max-width:420px;
+  border-radius:16px;
+  padding:32px;
+  box-shadow:0 30px 60px rgba(0,0,0,0.25);
+}
+
+.brand{
+  text-align:center;
+  font-size:22px;
+  font-weight:700;
+  margin-bottom:6px;
+}
+
+.subtitle{
+  text-align:center;
+  color:#64748b;
+  margin-bottom:24px;
+}
+
+form{display:none}
+form.active{display:block}
+
+.field{margin-bottom:14px}
+
+label{
+  font-size:13px;
+  font-weight:600;
+  display:block;
+  margin-bottom:6px;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #e5e7eb;
+  font-size:14px;
+}
+
+input:focus{
+  outline:none;
+  border-color:#020617;
+}
+
+.btn{
+  width:100%;
+  padding:14px;
+  background:#020617;
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:6px;
+}
+
+.otp-btn{
+  background:#1e293b;
+}
+
+.switch{
+  text-align:center;
+  margin-top:14px;
+  font-size:14px;
+}
+
+.switch a{
+  color:#2563eb;
+  font-weight:600;
+  cursor:pointer;
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="auth-container">
+  <div class="brand">🎨 Artify Gallery</div>
+  <div class="subtitle">Buy & sell original artworks</div>
+
+  <!-- LOGIN FORM -->
+  <form id="login" class="active">
+    <div class="field">
+      <label>Email</label>
+      <input id="loginEmail" type="email" required>
+    </div>
+
+    <div class="field">
+      <label>Password</label>
+      <input id="loginPassword" type="password" required>
+    </div>
+
+    <button class="btn">Login</button>
+
+    <div class="switch">
+      Don’t have an account? <a onclick="showRegister()">Register</a>
+    </div>
+  </form>
+
+  <!-- REGISTER FORM -->
+  <form id="register">
+    <div class="field">
+      <label>First Name</label>
+      <input id="fname" required>
+    </div>
+
+    <div class="field">
+      <label>Last Name</label>
+      <input id="lname" required>
+    </div>
+
+    <div class="field">
+      <label>Email</label>
+      <input id="email" type="email" required>
+    </div>
+
+    <div class="field">
+      <label>Mobile Number</label>
+      <input id="mobile" type="tel" placeholder="10 digit number" required>
+    </div>
+
+    <button type="button" class="btn otp-btn" onclick="sendOTP()">Send OTP</button>
+
+    <div class="field">
+      <label>Enter OTP</label>
+      <input id="otp" placeholder="Enter OTP">
+    </div>
+
+    <div class="field">
+      <label>Password</label>
+      <input id="password" type="password" required>
+    </div>
+
+    <div class="field">
+      <label>Confirm Password</label>
+      <input id="confirmPassword" type="password" required>
+    </div>
+
+    <div class="field">
+      <label>Address</label>
+      <input id="address" required>
+    </div>
+
+    <button class="btn">Create Account</button>
+
+    <div class="switch">
+      Already have an account? <a onclick="showLogin()">Login</a>
+    </div>
+  </form>
+</div>
+
+<script>
+let generatedOTP = null;
+
+/* SWITCH FORMS */
+function showRegister(){
+  login.classList.remove("active");
+  register.classList.add("active");
+}
+
+function showLogin(){
+  register.classList.remove("active");
+  login.classList.add("active");
+}
+
+/* SEND OTP (SIMULATION) */
+function sendOTP(){
+  const phone = mobile.value.trim();
+  if(phone.length !== 10 || isNaN(phone)){
+    alert("Enter valid 10 digit mobile number");
+    return;
+  }
+  generatedOTP = Math.floor(100000 + Math.random() * 900000);
+  alert("📲 OTP Sent (Demo): " + generatedOTP);
+}
+
+/* REGISTER */
+register.onsubmit = function(e){
+  e.preventDefault();
+
+  if(!generatedOTP){
+    alert("Please send OTP first");
+    return;
+  }
+
+  if(otp.value != generatedOTP){
+    alert("Invalid OTP");
+    return;
+  }
+
+  if(password.value !== confirmPassword.value){
+    alert("Passwords do not match");
+    return;
+  }
+
+  const user = {
+    fname: fname.value,
+    lname: lname.value,
+    email: email.value,
+    mobile: mobile.value,
+    address: address.value,
+    password: password.value
+  };
+
+  localStorage.setItem("user", JSON.stringify(user));
+  localStorage.setItem("loggedIn", "true");
+
+  alert("✅ Account created successfully");
+  window.location.href = "account.html";
+};
+
+/* LOGIN */
+login.onsubmit = function(e){
+  e.preventDefault();
+
+  const user = JSON.parse(localStorage.getItem("user"));
+  if(!user){
+    alert("Please register first");
+    return;
+  }
+
+  if(loginEmail.value === user.email && loginPassword.value === user.password){
+    localStorage.setItem("loggedIn", "true");
+    window.location.href = "account.html";
+  }else{
+    alert("Invalid email or password");
+  }
+};
+</script>
+
+</body>
+</html>

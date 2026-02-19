@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wishlist | Artisan Gallery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== GLOBAL ===== */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #f6f1ff, #fdecef);
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: white;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.header-icons span {
+  margin-left: 12px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* ===== FILTERS ===== */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filters button {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+}
+
+.filters .active {
+  border-color: #e91e63;
+  color: #e91e63;
+}
+
+/* ===== GRID ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  position: relative;
+}
+
+.card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.remove {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: white;
+  border-radius: 50%;
+  padding: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.card-body {
+  padding: 12px;
+}
+
+.card-body h4 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.price {
+  margin: 6px 0;
+  font-weight: bold;
+}
+
+.move-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #e91e63;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <span onclick="goBack()">←</span>
+  <h2>Wishlist (4)</h2>
+  <div class="header-icons">
+    <span>❤️</span>
+    <span onclick="goToCart()">🛒</span>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <button class="active">All</button>
+    <button>Pencil Portrait</button>
+    <button>Color Pencil</button>
+    <button>Canvas</button>
+    <button>Paper Cut</button>
+    <button>Wooden Board</button>
+  </div>
+
+  <!-- WISHLIST GRID -->
+  <div class="grid">
+
+    <!-- ITEM 1 -->
+    <div class="card">
+      <div class="remove" onclick="removeItem(this)">✖</div>
+      <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19" alt="Art">
+      <div class="card-body">
+        <h4>Pencil Portrait</h4>
+        <div class="price">₹1,500</div>
+        <button class="move-btn">MOVE TO CART</button>
+      </div>
+    </div>
+
+    <!-- ITEM 2 -->
+    <div class="card">
+      <div class="remove" onclick="removeItem(this)">✖</div>
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" alt="Art">
+      <div class="card-body">
+        <h4>Canvas Painting</h4>
+s

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shopping Bag</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+body{
+  background:linear-gradient(135deg,#020617,#1e293b);
+  min-height:100vh;
+  padding:16px;
+}
+.container{
+  background:#fff;
+  min-height:calc(100vh - 32px);
+  border-radius:16px;
+  overflow:hidden;
+}
+.top-bar{
+  display:flex;
+  align-items:center;
+  padding:14px;
+  border-bottom:1px solid #e5e7eb;
+}
+.back{
+  font-size:22px;
+  margin-right:12px;
+  text-decoration:none;
+  color:#000;
+}
+.title{
+  font-size:18px;
+  font-weight:600;
+}
+.item{
+  display:flex;
+  gap:12px;
+  padding:16px;
+  border-bottom:1px solid #e5e7eb;
+}
+.item img{
+  width:90px;
+  height:90px;
+  border-radius:10px;
+  object-fit:cover;
+}
+.details{flex:1;}
+.name{font-weight:600;}
+.price{font-weight:700;margin-top:6px;}
+.qty-box{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:8px;
+}
+.qty-box button{
+  width:26px;
+  height:26px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  background:#fff;
+  cursor:pointer;
+}
+.actions{
+  display:flex;
+  gap:12px;
+  margin-top:10px;
+  font-size:13px;
+  color:#2563eb;
+  cursor:pointer;
+  flex-wrap:wrap;
+}
+.summary{
+  padding:16px;
+  border-top:8px solid #f3f4f6;
+}
+.row{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:8px;
+}
+.free{color:green;}
+.total{
+  font-size:18px;
+  font-weight:700;
+}
+.buy-btn{
+  background:#facc15;
+  border:none;
+  width:100%;
+  padding:14px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:10px;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="top-bar">
+    <a class="back" href="jjj.html">←</a>
+    <div class="title">Shopping Bag</div>
+  </div>
+
+  <div id="cartItems"></div>
+
+  <div class="summary">
+    <div class="row"><span>Items Price:</span><span id="itemsPrice">₹0</span></div>
+    <div class="row"><span>Delivery:</span><span>₹59</span></div>
+    <div class="row free"><span>Free Delivery:</span><span>-₹59</span></div>
+    <hr style="margin:10px 0">
+    <div class="row total"><span>Order Total:</span><span id="orderTotal">₹0</span></div>
+  </div>
+
+  <button class="buy-btn" onclick="goToCheckout()">Proceed to Buy</button>
+
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+let cartDiv = document.getElementById("cartItems");
+
+function renderCart(){
+  cartDiv.innerHTML = "";
+  let total = 0;
+
+  if(cart.length === 0){
+    cartDiv.innerHTML = "<p style='padding:16px'>Your cart is empty</p>";
+    itemsPrice.innerText = "₹0";
+    orderTotal.innerText = "₹0";
+    return;
+  }
+
+  cart.forEach((item,i)=>{
+    if(!item.qty) item.qty = 1;
+    item.price = Number(item.price);
+    total += item.price * item.qty;
+
+    cartDiv.innerHTML += `
+      <div class="item">
+        <img src="${item.image}">
+        <div class="details">
+          <div class="name">${item.name}</div>
+          <div class="price">₹${item.price}</div>
+          <div class="qty-box">
+            <button onclick="changeQty(${i},-1)">−</button>
+            <div>${item.qty}</div>
+            <button onclick="changeQty(${i},1)">+</button>
+          </div>
+          <div class="actions">
+            <span onclick="removeItem(${i})">Delete</span>
+            <span onclick="saveForLater(${i})">Save for later</span>
+            <span onclick="shareItem('${item.name}')">Share</span>
+            <span onclick="moreLikeThis()">See more like this</span>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  itemsPrice.innerText = "₹" + total;
+  orderTotal.innerText = "₹" + total;
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function changeQty(i,val){
+  cart[i].qty += val;
+  if(cart[i].qty < 1) cart[i].qty = 1;
+  renderCart();
+}
+
+function removeItem(i){
+  cart.splice(i,1);
+  renderCart();
+}
+
+function saveForLater(i){
+  wishlist.push(cart[i]);
+  cart.splice(i,1);
+  localStorage.setItem("wishlist",JSON.stringify(wishlist));
+  renderCart();
+}
+
+function shareItem(name){
+  alert("Sharing: " + name);
+}
+
+function moreLikeThis(){
+  window.location.href = "gallery.html";
+}
+
+/* 🔐 TIGHT CHECK BEFORE PAYMENT */
+function goToCheckout(){
+  const user = JSON.parse(localStorage.getItem("user"));
+  if(!user || !user.email){
+    alert("Please login or register to continue");
+    window.location.href = "login.html";
+    return;
+  }
+  window.location.href = "checkout.html";
+}
+
+renderCart();
+</script>
+
+</body>
+</html>

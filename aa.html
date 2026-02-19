@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Artisan Gallery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg,#020617,#1e293b);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.auth-container{
+  background:#fff;
+  width:100%;
+  max-width:420px;
+  padding:32px;
+  border-radius:16px;
+  box-shadow:0 30px 60px rgba(0,0,0,.3);
+}
+
+.brand{text-align:center;font-size:22px;font-weight:700}
+.subtitle{text-align:center;color:#64748b;font-size:14px;margin:8px 0 24px}
+
+form{display:none}
+form.active{display:block}
+
+.field{margin-bottom:14px}
+label{font-size:13px;font-weight:600}
+input{
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border-radius:10px;
+  border:1px solid #e5e7eb;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:#020617;
+  color:#fff;
+  font-weight:600;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+.switch{text-align:center;margin-top:14px;font-size:14px}
+.switch a{color:#2563eb;font-weight:600;cursor:pointer}
+</style>
+</head>
+
+<body>
+
+<div class="auth-container">
+  <div class="brand">🎨 Artisan Gallery</div>
+  <div class="subtitle">Buy & sell original artworks</div>
+
+  <!-- LOGIN -->
+  <form id="loginForm" class="active">
+    <div class="field">
+      <label>Email</label>
+      <input id="loginEmail" type="email" required>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input id="loginPassword" type="password" required>
+    </div>
+    <button type="submit">Login</button>
+    <div class="switch">No account? <a onclick="showRegister()">Register</a></div>
+  </form>
+
+  <!-- REGISTER -->
+  <form id="registerForm">
+    <div class="field"><label>First Name</label><input id="fname" required></div>
+    <div class="field"><label>Last Name</label><input id="lname" required></div>
+    <div class="field"><label>Email</label><input id="email" type="email" required></div>
+    <div class="field"><label>Mobile</label><input id="mobile" required></div>
+    <div class="field"><label>Password</label><input id="password" type="password" required></div>
+    <div class="field"><label>Address</label><input id="address" required></div>
+    <button type="submit">Create Account</button>
+    <div class="switch">Already have an account? <a onclick="showLogin()">Login</a></div>
+  </form>
+</div>
+
+<script>
+function showRegister(){
+  loginForm.classList.remove('active')
+  registerForm.classList.add('active')
+}
+function showLogin(){
+  registerForm.classList.remove('active')
+  loginForm.classList.add('active')
+}
+
+/* REGISTER */
+registerForm.onsubmit = function(e){
+  e.preventDefault()
+  const user = {
+    fname: fname.value,
+    lname: lname.value,
+    email: email.value,
+    mobile: mobile.value,
+    address: address.value
+  }
+  localStorage.setItem("user", JSON.stringify(user))
+  localStorage.setItem("loggedIn", "true")
+  window.location.href = "account.html"
+}
+
+/* LOGIN */
+loginForm.onsubmit = function(e){
+  e.preventDefault()
+  if(localStorage.getItem("user")){
+    localStorage.setItem("loggedIn","true")
+    window.location.href="account.html"
+  } else {
+    alert("Please register first")
+  }
+}
+</script>
+
+</body>
+</html>

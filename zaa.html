@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About Us | Artify Gallery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Inter, Arial, sans-serif;
+}
+
+/* SAME BACKGROUND */
+body{
+  background: linear-gradient(135deg, #020617, #1e293b);
+  min-height:100vh;
+  padding:16px;
+}
+
+/* WHITE CONTAINER */
+.container{
+  background:#ffffff;
+  min-height:calc(100vh - 32px);
+  border-radius:16px;
+  overflow:hidden;
+}
+
+/* TOP BAR */
+.top-bar{
+  display:flex;
+  align-items:center;
+  padding:14px 16px;
+  border-bottom:1px solid #e5e7eb;
+}
+
+.back{
+  font-size:22px;
+  margin-right:12px;
+  cursor:pointer;
+}
+
+.title{
+  font-size:18px;
+  font-weight:600;
+}
+
+/* CONTENT */
+.content{
+  padding:16px;
+}
+
+.heading{
+  font-size:20px;
+  font-weight:600;
+  margin-bottom:16px;
+}
+
+/* SECTION LIST */
+.section{
+  border-bottom:1px solid #e5e7eb;
+  padding:12px 0;
+  cursor:pointer;
+}
+
+.section h3{
+  font-size:16px;
+  font-weight:600;
+}
+
+.section p, .section ul{
+  margin-top:10px;
+  font-size:14px;
+  color:#475569;
+  line-height:1.6;
+  display:none;
+}
+
+.section.active p,
+.section.active ul{
+  display:block;
+}
+
+ul{
+  padding-left:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <a href="jjj.html" class="back">←</a>
+    <div class="title">ABOUT US</div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <div class="heading">Artify Gallery / About</div>
+
+    <!-- INTRODUCTION -->
+    <div class="section active" onclick="toggleSection(this)">
+      <h3>Introduction</h3>
+      <p>
+        Artify Gallery is a one-stop destination for handcrafted and personalized artworks.
+        We connect talented artists with art lovers, offering unique creations ranging from
+        portraits to home décor. Our mission is to make meaningful art accessible to everyone.
+      </p>
+    </div>
+
+    <!-- VALUE PROPOSITION -->
+    <div class="section" onclick="toggleSection(this)">
+      <h3>Value Proposition</h3>
+      <p>
+        We provide 100% original handmade art, direct artist support, customization options,
+        secure payments, and doorstep delivery. Our platform ensures quality, creativity,
+        and customer satisfaction at every step.
+      </p>
+    </div>
+
+    <!-- BRANDS -->
+    <div class="section" onclick="toggleSection(this)">
+      <h3>Brands</h3>
+      <p>
+        Artisan Gallery collaborates with independent artists and studios across India,
+        offering Pencil Portraits, Canvas Paintings, Digital Illustrations, Paper Cutting Art,
+        Wooden Crafts, Thread Art, and more.
+      </p>
+    </div>
+
+    <!-- RECOGNITIONS -->
+    <div class="section" onclick="toggleSection(this)">
+      <h3>Recognitions</h3>
+      <ul>
+        <li>Best Emerging Art Marketplace – 2023</li>
+        <li>Top Handmade Art Platform – Creative India Awards</li>
+        <li>Recognized for Supporting Local Artists</li>
+        <li>Customer Choice Award for Personalized Art</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function toggleSection(section){
+  document.querySelectorAll('.section').forEach(s => {
+    if(s !== section) s.classList.remove('active');
+  });
+  section.classList.toggle('active');
+}
+</script>
+
+</body>
+</html>

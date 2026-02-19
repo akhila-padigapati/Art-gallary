@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact Us | Online Art Gallery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Inter, Arial, sans-serif;
+}
+
+/* SAME BACKGROUND AS LOGIN / REGISTER */
+body{
+  background: linear-gradient(135deg, #020617, #1e293b);
+  min-height:100vh;
+  padding:16px;
+}
+
+/* WHITE CONTAINER */
+.container{
+  background:#fff;
+  min-height:calc(100vh - 32px);
+  border-radius:16px;
+  overflow:hidden;
+}
+
+/* TOP BAR */
+.top-bar{
+  display:flex;
+  align-items:center;
+  padding:14px 16px;
+  border-bottom:1px solid #e5e7eb;
+}
+
+.back-arrow a{
+  text-decoration:none;
+  font-size:22px;
+  color:#000;
+  margin-right:12px;
+}
+
+.title{
+  font-size:18px;
+  font-weight:600;
+}
+
+/* CONTENT */
+.content{
+  padding:20px 16px;
+}
+
+h2{
+  font-size:20px;
+  margin-bottom:6px;
+}
+
+.breadcrumb{
+  font-size:13px;
+  color:#6b7280;
+  margin-bottom:24px;
+}
+
+.section{
+  margin-bottom:28px;
+}
+
+.section h3{
+  font-size:16px;
+  margin-bottom:8px;
+}
+
+.section p{
+  font-size:14px;
+  color:#4b5563;
+  line-height:1.6;
+}
+
+.social{
+  font-size:20px;
+}
+
+/* FORM */
+.form-title{
+  font-size:18px;
+  margin-bottom:8px;
+}
+
+.form-desc{
+  font-size:14px;
+  color:#6b7280;
+  margin-bottom:16px;
+}
+
+input, textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:14px;
+  border-radius:10px;
+  border:1px solid #e5e7eb;
+  font-size:14px;
+}
+
+textarea{
+  resize:none;
+  height:100px;
+}
+
+.checkbox{
+  display:flex;
+  gap:8px;
+  font-size:13px;
+  margin-bottom:16px;
+}
+
+button{
+  background:#020617;
+  color:#fff;
+  border:none;
+  padding:12px 18px;
+  border-radius:10px;
+  font-size:14px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="back-arrow">
+      <a href="jjj.html">←</a>
+    </div>
+    <div class="title">Contact</div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <h2>Contact</h2>
+    <div class="breadcrumb">Home &gt; Contact</div>
+
+    <div class="section">
+      <h3>Address</h3>
+      <p>9-110/86, Gayatri Nagar,<br>Boduppal, Hyderabad.</p>
+    </div>
+
+    <div class="section">
+      <h3>Contact</h3>
+      <p>+91 XXXXX XXXXX<br>artgallery@gmail.com</p>
+    </div>
+
+    <div class="section">
+      <h3>Social Media</h3>
+      <div class="social">📷 Instagram</div>
+    </div>
+
+    <div class="section">
+      <h3>Important Advisory</h3>
+      <p>
+        We will never ask for sensitive personal information such as OTPs,
+        passwords, or CVVs. Please beware of fraudulent offers and websites.
+      </p>
+    </div>
+
+    <div class="section">
+      <div class="form-title">We would love to hear from you.</div>
+      <div class="form-desc">
+        If you have questions about products, payments, delivery, or returns,
+        feel free to contact us.
+      </div>
+
+      <input type="text" placeholder="Name">
+      <input type="email" placeholder="Email">
+      <textarea placeholder="Message"></textarea>
+
+      <div class="checkbox">
+        <input type="checkbox">
+        <label>Save my name and email for next time</label>
+      </div>
+
+      <button>Submit Now</button>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

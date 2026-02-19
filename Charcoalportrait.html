@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Artify | Charcoal Portrait</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#f1f5f9;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  background:#fff;
+  border-bottom:1px solid #e5e7eb;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.back{
+  font-size:22px;
+  text-decoration:none;
+  color:#000;
+}
+
+.title{
+  font-size:18px;
+  font-weight:700;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  padding:10px;
+}
+
+/* CARD */
+.card{
+  background:#fff;
+  border-radius:10px;
+  overflow:hidden;
+  position:relative;
+  cursor:pointer;
+}
+
+/* IMAGE */
+.card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+}
+
+/* HEART */
+.heart{
+  position:absolute;
+  top:8px;
+  right:8px;
+  background:#fff;
+  border-radius:50%;
+  padding:4px 6px;
+  font-size:16px;
+}
+
+/* CONTENT */
+.content{
+  padding:8px;
+}
+
+.name{
+  font-size:14px;
+  color:#374151;
+  margin-bottom:4px;
+}
+
+.price-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.price{
+  font-size:16px;
+  font-weight:700;
+}
+
+.old{
+  font-size:13px;
+  text-decoration:line-through;
+  color:#9ca3af;
+}
+
+.off{
+  font-size:13px;
+  color:#16a34a;
+}
+
+.cod{
+  font-size:13px;
+  margin-top:4px;
+  color:#374151;
+}
+
+.free{
+  font-size:13px;
+  color:#16a34a;
+  margin-top:2px;
+}
+
+.rating{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  background:#16a34a;
+  color:#fff;
+  font-size:12px;
+  padding:2px 6px;
+  border-radius:6px;
+  margin-top:6px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <a href="javascript:history.back()" class="back">←</a>
+  <div class="title">Charcoal Portrait</div>
+</div>
+
+<!-- GRID -->
+<div class="grid">
+
+  <!-- CARD 1 -->
+  <div class="card" onclick="openProduct(1)">
+    <img src="akki.jpg">
+    <div class="heart">♡</div>
+    <div class="content">
+      <div class="name">Vine Charcoal Portrait</div>
+      <div class="price-row">
+        <div class="price">₹114</div>
+        <div class="old">₹137</div>
+        <div class="off">17% off</div>
+      </div>
+      <div class="cod">₹137 with COD</div>
+      <div class="free">Free Delivery</div>
+      <div class="rating">4.1 ★</div>
+    </div>
+  </div>
+
+  <!-- CARD 2 -->
+  <div class="card" onclick="openProduct(2)">
+    <img src="https://i.imgur.com/4pQeH9m.jpg">
+    <div class="heart">♡</div>
+    <div class="content">
+      <div class="name">Willow Charcoal portrait</div>
+      <div class="price-row">
+        <div class="price">₹114</div>
+        <div class="old">₹136</div>
+        <div class="off">16% off</div>
+      </div>
+      <div class="cod">₹136 with COD</div>
+      <div class="free">Free Delivery</div>
+      <div class="rating">4.2 ★</div>
+    </div>
+  </div>
+
+  <!-- CARD 3 -->
+  <div class="card" onclick="openProduct(3)">
+    <img src="https://i.imgur.com/1g4yq3P.jpg">
+    <div class="heart">♡</div>
+    <div class="content">
+      <div class="name">Compressed Charcoal Artwork</div>
+      <div class="price-row">
+        <div class="price">₹154</div>
+        <div class="old">₹170</div>
+        <div class="off">9% off</div>
+      </div>
+      <div class="cod">₹170 with COD</div>
+      <div class="free">Free Delivery</div>
+      <div class="rating">4.0 ★</div>
+    </div>
+  </div>
+
+  <!-- CARD 4 -->
+  <div class="card" onclick="openProduct(4)">
+    <img src="https://i.imgur.com/7oY6mYQ.jpg">
+    <div class="heart">♡</div>
+    <div class="content">
+      <div class="name">Charcoal pencils Portrait</div>
+      <div class="price-row">
+        <div class="price">₹150</div>
+        <div class="old">₹173</div>
+        <div class="off">13% off</div>
+      </div>
+      <div class="cod">₹173 with COD</div>
+      <div class="free">Free Delivery</div>
+      <div class="rating">4.3 ★</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function openProduct(id){
+  localStorage.setItem("currentProductId", id);
+  window.location.href = "as.html";
+}
+</script>
+
+</body>
+</html>

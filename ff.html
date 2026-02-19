@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account | Artisan Gallery</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .title {
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: auto;
+      background: #ffffff;
+      min-height: 100vh;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      padding: 16px;
+      gap: 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .avatar {
+      font-size: 40px;
+    }
+
+    .name {
+      font-weight: 600;
+    }
+
+    .section {
+      padding: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .item span {
+      font-size: 18px;
+    }
+
+    .logout {
+      color: #dc2626;
+      font-weight: 600;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 32px 16px;
+      font-size: 13px;
+      color: #64748b;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="topbar">
+      <span>←</span>
+      <div class="title">ACCOUNT</div>
+      <span>🛒</span>
+    </div>
+
+    <div class="profile">
+      <div class="avatar">👤</div>
+      <div>
+        <div class="name" id="username"></div>
+        <div id="email" style="font-size:13px;color:#64748b"></div>
+      </div>
+    </div>
+
+    <div class="section">My Activity</div>
+
+    <div class="item"><span>❤️</span> Wishlisted Artworks</div>
+    <div class="item"><span>🔗</span> Shared Artworks</div>
+    <div class="item"><span>🖼️</span> Viewed Artworks</div>
+
+    <div class="section">Others</div>
+
+    <div class="item"><span>📜</span> Legal & Policies</div>
+    <div class="item logout" onclick="logout()"><span>🚪</span> Logout</div>
+
+    <div class="footer">
+      Made with ❤️ for Art Lovers<br>
+      App Version 1.0.0
+    </div>
+
+  </div>
+
+  <script>
+    if (localStorage.getItem("loggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+
+    const user = JSON.parse(localStorage.getItem("user"));
+    document.getElementById("username").innerText = user.firstName + " " + user.lastName;
+    document.getElementById("email").innerText = user.email;
+
+    function logout() {
+      localStorage.removeItem("loggedIn");
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+</html>

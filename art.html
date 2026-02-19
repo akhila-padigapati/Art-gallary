@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artisan Gallery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+      font-size: 15px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .search {
+      width: 360px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #f1f5f9;
+      font-size: 14px;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top, #1e293b, #020617);
+      padding: 96px 32px;
+      color: #ffffff;
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 42px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #cbd5f5;
+      margin-bottom: 32px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #020617;
+      padding: 14px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #ffffff;
+      padding: 14px 22px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.3);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🎨 Artify Gallery</div>
+
+    <nav>
+      <a href="#">Explore</a>
+      <a href="#">Artists</a>
+      <a href="#">Collections</a>
+      <a href="#">About</a>
+    </nav>
+
+    <div class="header-right">
+      <input class="search" type="text" placeholder="Search artworks, artists..." />
+      <span>♡</span>
+      <span>🛒</span>
+      <span>👤</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">Curated Collections</span>
+      <h1>Discover Extraordinary Art from Around the World</h1>
+      <p>
+        Explore thousands of original artworks from emerging and established artists.
+        Find the perfect piece for your collection.
+      </p>
+      <div class="actions">
+        <button class="btn-primary">Explore Gallery →</button>
+        <button class="btn-secondary">View Collections</button>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

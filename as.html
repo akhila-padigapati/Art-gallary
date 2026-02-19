@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Artwork | Artify</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f1f5f9;padding-bottom:90px}
+
+/* TOP */
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px;
+  background:#fff;
+  border-bottom:1px solid #e5e7eb;
+}
+.back{font-size:22px;text-decoration:none;color:#000}
+.icons span{font-size:20px;margin-left:14px;cursor:pointer}
+
+/* IMAGE */
+.image-box{background:#fff;padding:10px}
+.main-img{width:100%;height:300px;object-fit:contain}
+.thumb-row{display:flex;gap:10px;margin-top:10px;overflow-x:auto}
+.thumb-row img{
+  width:70px;height:70px;border-radius:6px;
+  border:2px solid transparent;cursor:pointer
+}
+.thumb-row img.active{border-color:#16a34a}
+
+/* SECTIONS */
+.section{
+  background:#fff;
+  padding:16px;
+  margin-top:8px;
+}
+.title{font-size:18px;color:#374151}
+.price{font-size:24px;font-weight:700}
+.old{text-decoration:line-through;color:#9ca3af;margin-left:8px}
+.off{color:#16a34a;margin-left:8px;font-weight:600}
+.upi{
+  background:#ecfeff;padding:10px;border-radius:8px;
+  margin:10px 0;color:#0369a1;font-size:14px
+}
+.rating{
+  display:inline-flex;gap:6px;
+  background:#16a34a;color:#fff;
+  padding:4px 8px;border-radius:6px;
+  margin-top:8px;font-size:14px
+}
+
+/* LIST */
+.list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  font-size:14px;
+  margin-top:10px;
+}
+
+/* BOTTOM */
+.bottom{
+  position:fixed;
+  bottom:0;left:0;right:0;
+  display:flex;
+  background:#fff;
+  border-top:1px solid #e5e7eb;
+}
+.custom-btn{flex:1;padding:16px;background:#f59e0b;color:#fff;font-weight:700;text-align:center}
+.cart-btn{flex:1;padding:16px;font-weight:700;text-align:center}
+.buy-btn{flex:1;padding:16px;background:#9333ea;color:#fff;font-weight:700;text-align:center}
+</style>
+</head>
+
+<body>
+
+<!-- TOP -->
+<div class="top">
+  <a href="javascript:history.back()" class="back">←</a>
+  <div class="icons">
+    <span>♡</span>
+    <span>🛒</span>
+  </div>
+</div>
+
+<!-- IMAGE -->
+<div class="image-box">
+  <img id="mainImage" class="main-img">
+  <div class="thumb-row" id="thumbs"></div>
+</div>
+
+<!-- PRICE -->
+<div class="section">
+  <div class="title" id="pname"></div>
+  <div style="margin-top:6px">
+    <span class="price" id="price"></span>
+    <span class="old" id="old"></span>
+    <span class="off" id="off"></span>
+  </div>
+  <div class="upi">UPI Offer applied for you!</div>
+  <div id="cod"></div>
+  <div style="color:#16a34a">Free Delivery</div>
+  <div class="rating" id="rating"></div>
+</div>
+
+<!-- SIZE -->
+<div class="section">
+  <strong>Select Size</strong><br>
+  <div class="size-btn">Free Size</div>
+</div>
+
+<!-- SOLD -->
+<div class="section">
+  <strong>Sold By</strong><br><br>
+  Artify Store <span class="rating">4.2 ★</span>
+</div>
+
+<!-- HIGHLIGHTS -->
+<div class="section">
+  <strong>Product Highlights</strong>
+  <div class="list" id="highlights"></div>
+</div>
+
+<!-- DETAILS -->
+<div class="section">
+  <strong>Additional Details</strong>
+  <div class="list" id="details"></div>
+</div>
+
+<!-- BOTTOM -->
+<div class="bottom">
+  <div class="custom-btn">🎨 Customize</div>
+  <div class="cart-btn" onclick="addToCart()">🛒 Add to Cart</div>
+  <div class="buy-btn">⚡ Buy Now</div>
+</div>
+
+<script>
+/* PRODUCT DATA */
+const products = {
+  1:{
+    name:"Realistic Pencil Portrait",
+    price:114,
+    old:137,
+    rating:"4.1 ★ (1,200)",
+    images:[
+      "akki.jpg",
+      "https://i.imgur.com/4pQeH9m.jpg",
+      "https://i.imgur.com/1g4yq3P.jpg"
+    ],
+    highlights:{Color:"Black & White",Length:"10 inch",Breadth:"1 inch",Weight:"0.4 kg"},
+    details:{Material:"Paper",Height:"12 inch",Type:"Portrait",Country:"India"}
+  },
+  2:{
+    name:"Classy Pencil Sketch",
+    price:114,
+    old:136,
+    rating:"4.2 ★ (980)",
+    images:[
+      "https://i.imgur.com/4pQeH9m.jpg",
+      "https://i.imgur.com/x4M0M4y.jpg"
+    ],
+    highlights:{Color:"Grey",Length:"9 inch",Breadth:"1 inch",Weight:"0.3 kg"},
+    details:{Material:"Paper",Height:"11 inch",Type:"Sketch",Country:"India"}
+  },
+  3:{
+    name:"Canvas Pencil Artwork",
+    price:154,
+    old:170,
+    rating:"4.0 ★ (760)",
+    images:[
+      "https://i.imgur.com/1g4yq3P.jpg",
+      "https://i.imgur.com/7oY6mYQ.jpg"
+    ],
+    highlights:{Color:"White",Length:"12 inch",Breadth:"1.5 inch",Weight:"0.6 kg"},
+    details:{Material:"Canvas",Height:"14 inch",Type:"Artwork",Country:"India"}
+  },
+  4:{
+    name:"Pastel Pencil Portrait",
+    price:150,
+    old:173,
+    rating:"4.3 ★ (1,540)",
+    images:[
+      "https://i.imgur.com/7oY6mYQ.jpg",
+      "https://i.imgur.com/x4M0M4y.jpg"
+    ],
+    highlights:{Color:"Soft White",Length:"11 inch",Breadth:"1 inch",Weight:"0.5 kg"},
+    details:{Material:"Paper",Height:"13 inch",Type:"Portrait",Country:"India"}
+  }
+};
+
+/* LOAD PRODUCT */
+const id = localStorage.getItem("currentProductId") || 1;
+const p = products[id];
+
+mainImage.src = p.images[0];
+pname.innerText = p.name;
+price.innerText = "₹" + p.price;
+old.innerText = "₹" + p.old;
+off.innerText = Math.round((1-p.price/p.old)*100) + "% off";
+rating.innerText = p.rating;
+cod.innerText = "₹" + p.old + " with COD";
+
+/* THUMBNAILS */
+p.images.forEach((img,i)=>{
+  thumbs.innerHTML += `<img src="${img}" ${i==0?'class="active"':''} onclick="changeImage(this)">`;
+});
+
+/* LISTS */
+for(let k in p.highlights)
+  highlights.innerHTML += `<div>${k}</div><div>${p.highlights[k]}</div>`;
+
+for(let k in p.details)
+  details.innerHTML += `<div>${k}</div><div>${p.details[k]}</div>`;
+
+/* FUNCTIONS */
+function changeImage(el){
+  mainImage.src = el.src;
+  document.querySelectorAll('.thumb-row img').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function addToCart(){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push({name:p.name,price:p.price,image:mainImage.src,qty:1});
+  localStorage.setItem("cart",JSON.stringify(cart));
+  alert("Added to cart 🛒");
+}
+</script>
+
+</body>
+</html>

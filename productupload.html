@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Artify | Admin Upload</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f1f5f9}
+
+.form{
+  background:#fff;
+  padding:16px;
+  margin:16px;
+  border-radius:12px;
+}
+h2{margin-bottom:10px}
+
+input,select{
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+  border:1px solid #ccc;
+  border-radius:6px;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  background:#9333ea;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  margin-top:10px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form">
+<h2>Add Product (Admin)</h2>
+
+<input id="name" placeholder="Product Name">
+
+<select id="category">
+  <option value="">Select Category</option>
+  <option>Pencil Portrait</option>
+  <option>Charcoal Portrait</option>
+  <option>Colour Pencil Portrait</option>
+  <option>Acrylic Painting</option>
+  <option>Watercolour Painting</option>
+  <option>Canvas Painting</option>
+  <option>Digital Illustration</option>
+  <option>Thread Art</option>
+  <option>Calligraphy Art</option>
+  <option>Paper Cutting Art</option>
+  <option>Wood Burning</option>
+  <option>Minimal Line Art</option>
+</select>
+
+<input id="price" placeholder="Price ₹">
+<input id="oldPrice" placeholder="Old Price ₹">
+<input id="rating" placeholder="Rating (4.1)">
+<input id="seller" placeholder="Sold By">
+
+<input id="img1" placeholder="Image URL 1">
+<input id="img2" placeholder="Image URL 2">
+<input id="img3" placeholder="Image URL 3">
+
+<button onclick="addProduct()">Add Product</button>
+</div>
+
+<script>
+function addProduct(){
+
+  if(!category.value){
+    alert("⚠️ Select a category");
+    return;
+  }
+
+  let product = {
+    id: Date.now(),
+    name: name.value || "Untitled Artwork",
+    price: price.value || 0,
+    oldPrice: oldPrice.value || "",
+    rating: rating.value || "4.1",
+    seller: seller.value || "Artify",
+    images: [
+      img1.value,
+      img2.value || img1.value,
+      img3.value || img1.value
+    ]
+  };
+
+  // 🔥 CATEGORY NAME = FILE NAME = STORAGE KEY
+  let fileName = category.value;
+
+  let data = JSON.parse(localStorage.getItem(fileName)) || [];
+  data.push(product);
+  localStorage.setItem(fileName, JSON.stringify(data));
+
+  alert(`✅ Product added to "${fileName}"`);
+
+  document.querySelectorAll("input,select").forEach(el=>el.value="");
+}
+</script>
+
+</body>
+</html>

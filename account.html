@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Account | Artify</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg,#020617,#1e293b);
+  min-height:100vh;
+  padding:16px;
+}
+
+/* Main container (same as cart & payments) */
+.container{
+  max-width:480px;
+  margin:auto;
+  background:#fff;
+  min-height:calc(100vh - 32px);
+  border-radius:16px;
+  overflow:hidden;
+}
+
+/* Top bar */
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px;
+  border-bottom:1px solid #e5e7eb;
+  font-weight:600;
+}
+
+.back{
+  font-size:20px;
+  cursor:pointer;
+}
+
+.title{
+  flex:1;
+  text-align:center;
+}
+
+/* Profile */
+.profile{
+  display:flex;
+  align-items:center;
+  padding:16px;
+  border-bottom:8px solid #f3f4f6;
+  gap:12px;
+  background:#fff;
+}
+
+.avatar{font-size:40px}
+.name{font-weight:600}
+.email{font-size:13px;color:#64748b}
+
+/* Sections */
+.section{
+  padding:14px 16px;
+  font-size:14px;
+  color:#64748b;
+  font-weight:600;
+  background:#f8fafc;
+}
+
+.item{
+  padding:14px 16px;
+  border-top:1px solid #e5e7eb;
+  font-size:15px;
+  cursor:pointer;
+  background:#fff;
+}
+
+.item:hover{
+  background:#f1f5f9;
+}
+
+.logout{
+  color:#dc2626;
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Top bar -->
+  <div class="top">
+    <span class="back" onclick="goHome()">←</span>
+    <span class="title">ACCOUNT</span>
+    <span onclick="goCart()" style="cursor:pointer">🛒</span>
+  </div>
+
+  <!-- Profile -->
+  <div class="profile">
+    <div class="avatar">👤</div>
+    <div>
+      <div class="name" id="name"></div>
+      <div class="email" id="email"></div>
+    </div>
+  </div>
+
+  <!-- My Payments -->
+  <div class="section">My Payments</div>
+  <div class="item" onclick="goBank()">🏦 Bank & UPI Details</div>
+  <div class="item" onclick="goPayments()">💳 Payments & Refunds</div>
+
+  <!-- My Activity -->
+  <div class="section">My Activity</div>
+  <div class="item" onclick="goLanguage()">🌐 Change Language</div>
+  <div class="item" onclick="goWishlist()">❤️ Wishlisted Artworks</div>
+  <div class="item" onclick="goShared()">🔗 Shared Artworks</div>
+  <div class="item" onclick="goFollowed()">🏬 Followed Artists</div>
+
+  <!-- Others -->
+  <div class="section">Others</div>
+  <div class="item" onclick="goSettings()">⚙️ Settings</div>
+  <div class="item" onclick="goRate()">⭐ Rate Artify</div>
+  <div class="item" onclick="goLegal()">📜 Legal & Policies</div>
+  <div class="item logout" onclick="logout()">🚪 Logout</div>
+
+</div>
+
+<script>
+/* Auth check */
+if (localStorage.getItem("loggedIn") !== "true") {
+  location.href = "login.html";
+}
+
+const user = JSON.parse(localStorage.getItem("user"));
+if (!user) {
+  localStorage.clear();
+  location.href = "login.html";
+}
+
+/* Fill profile */
+document.getElementById("name").innerText =
+  user.fname + " " + user.lname;
+document.getElementById("email").innerText =
+  user.email;
+
+/* Navigation */
+function goHome(){ location.href = "jjj.html"; }
+function goCart(){ location.href = "cart.html"; }
+
+function goBank(){ location.href = "bank-upi.html"; }
+function goPayments(){ location.href = "payments.html"; }
+
+function goLanguage(){ location.href = "language.html"; }
+function goWishlist(){ location.href = "wishlist.html"; }
+function goShared(){ location.href = "shared.html"; }
+function goFollowed(){ location.href = "followed.html"; }
+
+function goSettings(){ location.href = "settings.html"; }
+function goRate(){ location.href = "rate.html"; }
+function goLegal(){ location.href = "legal.html"; }
+
+function logout(){
+  if(confirm("Are you sure you want to logout?")){
+    localStorage.clear();
+    location.href = "login.html";
+  }
+}
+</script>
+
+</body>
+</html>
